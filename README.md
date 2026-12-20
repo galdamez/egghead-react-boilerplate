@@ -10,11 +10,11 @@ modernization effort.
 ## Continuous integration
 
 The `CI` workflow checks every pull request (including Dependabot pull requests)
-and every push to `master`. It uses Node.js 16 intentionally: the repository's
-Webpack 4/Jest 25 stack and version 1 npm lockfile predate the OpenSSL defaults in
-newer Node.js releases. The workflow performs a clean `npm ci` install, runs the
-Jest test suite, and creates the production bundle. The project currently has no
-lint or type-check script, so CI does not invent additional checks for either.
+and every push to `master`. It uses Node.js 22 with the repository's Webpack 5
+toolchain. The workflow performs a clean `npm ci` install, runs the existing
+Jest test suite, and creates the production bundle. Jest 25 remains unchanged in
+this maintenance slice. The project currently has no lint or type-check script,
+so CI does not invent additional checks for either.
 
 The branch protection rule for `master` requires a pull request and the `Verify`
 status check, requires branches to be up to date before merging, and blocks
