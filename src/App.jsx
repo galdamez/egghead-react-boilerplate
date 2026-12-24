@@ -1,7 +1,6 @@
 import React from 'react'
-import {hot} from 'react-hot-loader'
 
-const Warning  = React.lazy(() => import('./Warning'))
+const Warning  = React.lazy(() => import('./Warning.jsx'))
 
 class App extends React.Component {
     state = {
@@ -30,4 +29,4 @@ class App extends React.Component {
     }
 }
 
-export default hot(module)(App)
+export default App
