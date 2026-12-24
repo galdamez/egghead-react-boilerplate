@@ -3,18 +3,46 @@
 ## Archived reference project
 
 This project is retained as a reference for the original Egghead React course.
-It is not under active development, so dependency updates and tooling changes
-should be intentionally limited rather than treated as part of a broader
-modernization effort.
+It is not under active development. The application remains intentionally small
+while its build and test tooling use a maintained, focused stack.
+
+## Development
+
+Use Node.js 22 and install the locked dependency graph:
+
+```sh
+npm ci
+npm run dev
+```
+
+Vite serves the application at `http://localhost:9000`. The development server
+provides React Fast Refresh without application-specific hot-loader code.
+
+```sh
+npm test         # run behavioral tests once
+npm run test:watch
+npm run build    # write a production build to dist/
+npm run preview  # preview the production build
+npm run check    # run tests and the production build
+```
+
+The architecture decision and migration boundaries are recorded in
+[`docs/adr/0001-frontend-toolchain.md`](docs/adr/0001-frontend-toolchain.md).
 
 ## Continuous integration
 
 The `CI` workflow checks every pull request (including Dependabot pull requests)
-and every push to `main`. It uses Node.js 22 with the repository's Webpack 5
-toolchain. The workflow performs a clean `npm ci` install, runs the existing
-Jest test suite, and creates the production bundle. Jest 25 remains unchanged in
-this maintenance slice. The project currently has no lint or type-check script,
-so CI does not invent additional checks for either.
+and every push to `main`. It uses Node.js 22, performs a clean `npm ci` install,
+and runs the same `npm run check` command used locally.
+
+Dependency updates stay reviewable at their source:
+
+- Vite and its React plugin own the application build.
+- Vitest, jsdom, and Testing Library own browser-like behavioral tests.
+- React and React DOM are the only production dependencies.
+
+The project does not add a framework, lint tool, or type-checking tool without an
+application requirement for it.
 
 The branch protection rule for `main` requires a pull request and the `Verify`
 status check, requires branches to be up to date before merging, and blocks
@@ -29,6 +57,14 @@ repository settings:
 4. Require conversation resolution before merging.
 5. Block force pushes and branch deletion.
 6. Apply the rules to administrators; do not add a merge bypass for bots.
+
+## Compatibility
+
+The root page retains the same app container, content, counter behavior, and
+threshold warning. The production build bundles React instead of loading React
+and React DOM from a third-party CDN. Vite also emits content-hashed assets
+rather than the former fixed `app.bundle.js` filename; `dist/index.html` is the
+stable deployment entry point.
 
 ## Updating an existing clone
 
